@@ -1,0 +1,73 @@
+# Shellf Configuration Example
+# Copy this file to ~/.shellf/config.toml and customize as needed
+
+[ai]
+# Primary AI provider to use
+primary_provider = "bedrock"
+
+# Fallback providers if primary fails
+fallback_providers = [
+    "huggingface",
+    "openai",
+]
+
+# Request timeout in seconds
+timeout_seconds = 30
+
+# Maximum tokens for AI responses
+max_tokens = 4096
+
+# Temperature for AI responses (0.0 = deterministic, 1.0 = creative)
+temperature = 0.7
+
+# HuggingFace model for local inference
+huggingface_model = "microsoft/DialoGPT-small"
+
+# AWS Bedrock model selection
+bedrock_model = "anthropic.claude-3-sonnet-20240229-v1:0"
+
+# API keys (can also be set via environment variables)
+[ai.api_keys]
+# bedrock = "aws_profile"  # Set automatically if AWS credentials found
+# openai = "sk-..."        # Or set OPENAI_API_KEY environment variable
+# anthropic = "sk-ant-..." # Or set ANTHROPIC_API_KEY environment variable
+# gemini = "..."           # Or set GEMINI_API_KEY environment variable
+
+# Custom API endpoints (optional)
+[ai.custom_endpoints]
+# openai = "https://api.openai.com/v1"
+
+[privacy]
+# Maximum output size before truncation (KB)
+max_output_size_kb = 64
+
+# Enable/disable specific privacy filters
+filter_file_paths = true      # Filter user home directories
+filter_api_keys = true        # Filter API keys and tokens
+filter_ip_addresses = true    # Filter IP addresses
+
+# Custom regex patterns to filter (advanced users)
+custom_filter_patterns = [
+    # "your-custom-regex-pattern",
+    # "\\b\\d{4}-\\d{4}-\\d{4}-\\d{4}\\b",  # Credit card pattern example
+]
+
+[storage]
+# Maximum entries to keep globally
+max_entries = 100
+
+# Automatic cleanup after N days
+retention_days = 7
+
+# Custom storage path (defaults to ~/.shellf)
+# storage_path = "/custom/path/to/shellf/data"
+
+[ui]
+# Spinner style during AI processing
+spinner_style = "dots"  # Options: "dots", "line", "arc", "bar"
+
+# Show command preview before execution
+show_command_preview = true
+
+# Auto-confirm safe commands (risky - not recommended)
+auto_confirm_safe_commands = false

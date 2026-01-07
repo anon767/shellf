@@ -1,0 +1,61 @@
+[package]
+name = "shellf"
+version = "0.1.0"
+edition = "2021"
+description = "Shellf - AI-powered shell debugging assistant"
+authors = ["AI Shell CLI Team"]
+license = "MIT"
+
+[[bin]]
+name = "shellf"
+path = "src/main.rs"
+
+[dependencies]
+# CLI framework
+clap = { version = "4.4", features = ["derive"] }
+
+# AI integration
+genai = "0.1.23"
+
+# AWS SDK for Bedrock
+aws-config = "1.0"
+aws-sdk-bedrockruntime = "1.0"
+aws-types = "1.0"
+
+# HTTP client for custom Bedrock integration
+reqwest = { version = "0.11", features = ["json"] }
+
+# Async runtime
+tokio = { version = "1.0", features = ["full"] }
+futures = "0.3"
+async-stream = "0.3"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+toml = "0.8"
+
+# Progress indicators
+indicatif = "0.17"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Database
+rusqlite = { version = "0.30", features = ["bundled"] }
+
+# Regex for privacy filtering
+regex = "1.10"
+
+# File system operations
+dirs = "5.0"
+fs2 = "0.4"
+
+# Terminal detection
+is-terminal = "0.4"
+
+[dev-dependencies]
+# Property-based testing
+proptest = "1.4"
+tempfile = "3.8"
